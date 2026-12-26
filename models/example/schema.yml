@@ -2,10 +2,18 @@
 version: 2
 
 models:
-  - name: scd_type_1
+  - name: scd_type_zero
     description: "This model is used to demonstrate how to implement a Slowly Changing Dimension Type 1 (SCD Type 1) in dbt. SCD Type 1 is used when you want to overwrite old data with new data, without keeping any historical records."
     columns:
       - name: customerid
+        description: "The primary key for this table"
+        data_tests:
+          - unique
+          - not_null
+  - name: scd_type_1
+    description: "This model is used to demonstrate how to implement a Slowly Changing Dimension Type 1 (SCD Type 1) in dbt. SCD Type 1 is used when you want to overwrite old data with new data, without keeping any historical records."
+    columns:
+      - name: customer_id
         description: "The primary key for this table"
         data_tests:
           - unique
