@@ -1,26 +1,44 @@
-{{ 
+
+{#
+In SCD Type 1:
+- New customer → Insert.
+- Existing customer with changed data → Update.
+- Existing customer without changes → Updated by the default merge logic.
+- Customer deleted from source → Retain the target record.
+- Historical data → Not maintained.
+#}
+
+
+
+{{
     config(
-    materialized='incremental', 
-    unique_key='customerid', 
-    incremental_strategy='merge',
-    alias='customer_details_data_tbl'
-    ) 
+        materialized='incremental',
+        unique_key='customer_id',
+        incremental_strategy='merge',
+        exclude_columns=['updated_at'],
+        alias='customer_updates_tbl'
+    )
 }}
-select 
-    customerid, 
-    customername, 
-    segment, 
+
+SELECT
+    customerid AS customer_id,
+    customername AS customer_name,
+    segment,
     country,
     state,
-    sysdate() as updated_at
-from {{ source('RAW_DATA','RAW_CUSTOMERS') }} s
+    SYSDATE() AS updated_at
+FROM {{ source('RAW_DATA', 'RAW_CUSTOMERS') }} src 
 
 {% if is_incremental() %}
 
 WHERE NOT EXISTS (
     SELECT 1
-    FROM {{ this }} t
-    WHERE t.customerid = s.customerid
+    FROM {{ this }} tgt
+    WHERE tgt.customer_id = src.customerid
+      AND EQUAL_NULL(tgt.customer_name, src.customername)
+      AND EQUAL_NULL(tgt.segment, src.segment)
+      AND EQUAL_NULL(tgt.country, src.country)
+      AND EQUAL_NULL(tgt.state, src.state)
 )
 
 {% endif %}

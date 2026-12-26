@@ -20,7 +20,7 @@ AB-10060	Adam Bellavance	Home Office	United States	Washington
 
 ### Based on this table is created using below.
 
-Keep the first observed customer record unchanged. Save as `models/scd_type_1.sql`.
+Keep the first observed customer record unchanged. Save as `models/scd_type_zero.sql`.
 
 ```sql
 {{ 
@@ -72,7 +72,7 @@ Therefore, only new customers are passed to the merge operation.
 
 ### Scenario 
 
-Scenario	SCD Type 0 behavior
+Scenario	                                  SCD Type 0 behavior
 
 New customer	                                    Insert
 Existing customer name changed	                    Ignore
