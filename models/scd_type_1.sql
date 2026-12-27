@@ -1,4 +1,3 @@
-
 {#
 In SCD Type 1:
 - New customer → Insert.
@@ -15,10 +14,11 @@ In SCD Type 1:
         materialized='incremental',
         unique_key='customer_id',
         incremental_strategy='merge',
-        exclude_columns=['updated_at'],
+        merge_exclude_columns=['updated_at'],
         alias='customer_updates_tbl'
     )
 }}
+
 
 SELECT
     customerid AS customer_id,
